@@ -369,6 +369,14 @@ If you wish to use any part of the original project in another work, please cont
 
 ---
 
+👨‍💻 Author
+
+Muneeb
+🎓 BS Avionics Engineering Student
+💻 Python & Aviation Technology Enthusiast
+
+🔗 GitHub Profile
+
 <div align="center">
 
 
