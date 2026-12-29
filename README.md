@@ -1,334 +1,377 @@
-# Brawl Arena
+ <div align="center">
 
-A custom 2D arena brawler made with **Python** and **Pygame**. Choose a brawler, enter the arena, battle AI opponents, play locally with a friend on one keyboard, or connect two computers directly over a network.
+# 🎮 BRAWL ARENA
 
-> **Project status:** This repository contains the Python source code. It does not include a hosted game server, public matchmaking service, or prebuilt executable.
+### Enter the Arena. Choose Your Brawler. Fight for Victory.
 
-## Contents
+**A fan-made 2D arena brawler developed with Python and Pygame.**
 
-- [Features](#features)
-- [Brawlers](#brawlers)
-- [Game modes](#game-modes)
-- [Requirements](#requirements)
-- [Installation and launch](#installation-and-launch)
-- [How to play](#how-to-play)
-- [Online multiplayer](#online-multiplayer)
-- [Saved data](#saved-data)
-- [Troubleshooting](#troubleshooting)
-- [Project files](#project-files)
-- [Network and security notes](#network-and-security-notes)
-- [Credits and disclaimer](#credits-and-disclaimer)
-- [License](#license)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Pygame](https://img.shields.io/badge/Framework-Pygame-00A86B)](https://www.pygame.org/)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)](#requirements)
+[![Multiplayer](https://img.shields.io/badge/Multiplayer-LAN%20%2B%20Direct%20IP-0A9396)](#online-multiplayer)
+[![Project](https://img.shields.io/badge/Project-Fan--Made-orange)](#fan-made-project-disclaimer)
 
-## Features
+*Battle against AI, challenge a friend locally, or connect online through direct multiplayer.*
 
-- Custom-drawn arena graphics and brawler characters.
-- Four selectable brawlers: Shelly, Colt, Barley, and El Primo.
-- Solo matches against AI-controlled opponents.
-- Same-keyboard local 2-player mode.
-- Direct host-and-join multiplayer between two computers.
-- Online 1v1 and 3v3-versus / 3v3-co-op formats.
-- Player profiles and a locally saved leaderboard.
-- Trophies, coins, wins, kills, and selected-brawler tracking.
-- Procedurally generated retro-style sound effects.
-- Keyboard, mouse, and auto-aim controls.
+</div>
 
-## Brawlers
+---
 
-| Brawler | Role | Play style |
+## 📖 About the Project
+
+**Brawl Arena** is a custom 2D arena brawler inspired by the gameplay style of Brawl Stars, built using **Python and Pygame**.
+
+The project brings together different game modes, selectable brawlers, AI opponents, local multiplayer, and direct network-based multiplayer.
+
+Whether you want to fight AI opponents, play with someone on the same keyboard, or challenge a friend over a network, Brawl Arena offers multiple ways to enter the arena.
+
+This is an independent fan-made project created for educational and entertainment purposes.
+
+## ✨ Features
+
+- 🎮 Custom 2D arena gameplay.
+- 🥊 Four selectable brawlers.
+- 🤖 Solo matches against AI opponents.
+- 👥 Local 2-player gameplay using one keyboard.
+- 🌐 Direct host-and-join online multiplayer.
+- ⚔️ Online 1v1 and 3v3 game formats.
+- 🏆 Local player profiles and leaderboard.
+- 🪙 Trophies, coins, wins, and kills tracking.
+- 🔊 Procedurally generated sound effects.
+- 🎯 Mouse aiming and keyboard auto-aim.
+- 💾 Automatic local game-data saving.
+
+## 🥊 Available Brawlers
+
+| Brawler | Role | Play Style |
 |---|---|---|
 | Shelly | Damage Dealer | Close-range spread attack |
 | Colt | Sharpshooter | Rapid long-range shots |
 | Barley | Artillery | Throws bottles that create damaging puddles |
 | El Primo | Tank / Brawler | Close-range punches and a leaping Super |
 
-Each brawler has different health, speed, range, attack behavior, and Super ability.
+Each brawler has different health, movement speed, attack behavior, range, and Super ability.
 
-## Game modes
+## 🕹️ Game Modes
 
-### Solo
+### 1. Solo Mode
 
-Select **PLAY (1P)** to fight AI opponents.
+Play independently against AI-controlled opponents.
 
-- **Gem Grab:** A 3v3 match with two AI allies on your team and three AI opponents.
-- **Bounty:** A 3v3 battle where the team objective is to reach the kill target.
-- **Solo Showdown:** A 10-brawler survival match against nine AI opponents. Power boxes and a shrinking danger zone are part of the match.
+Available modes:
 
-The solo screen includes a short matchmaking-style transition, but this is **not** an online matchmaking service. Solo matches are run locally against the game's AI.
+- **Gem Grab:** A 3v3 match with AI teammates and opponents.
+- **Bounty:** A team-based battle where the objective is to reach the kill target.
+- **Solo Showdown:** A 10-brawler survival match against nine AI opponents, featuring power boxes and a shrinking danger zone.
 
-### Local 2-player
+The solo screen includes a matchmaking-style transition, but matches are played locally against AI rather than through an online matchmaking service.
 
-Two people can play on the same computer using one keyboard. Available modes include:
+### 2. Local Multiplayer
 
-- **Bounty**
-- **Gem Grab**
-- **Showdown**
-- **1v1 Duel**
+Play with a friend on the same computer using one keyboard.
 
-### Online multiplayer
+Available modes:
 
-The host selects the online mode. Available formats include:
+- Bounty
+- Gem Grab
+- Showdown
+- 1v1 Duel
 
-| Format | What it means |
+### 3. Online Multiplayer
+
+Connect two computers directly using a host-and-join TCP/IP connection.
+
+Available formats:
+
+| Format | Description |
 |---|---|
-| 1v1 Duel | Two human players face each other; the first elimination wins. |
-| 1v1 Bounty | Two human players compete for the kill target. |
+| 1v1 Duel | Two human players face each other. |
+| 1v1 Bounty | Compete to reach the kill target. |
 | 1v1 Gem Grab | Collect 10 gems and hold them through the countdown. |
-| 1v1 Showdown | Break power boxes, collect power cubes, and survive the shrinking danger zone. |
-| 3v3 Versus – Gem Grab / Bounty | The host and two Blue AI allies face the friend and two Red AI allies. |
-| 3v3 Co-op – Gem Grab / Bounty | Both human players join the Blue team with one AI ally against three Red AI opponents. |
+| 1v1 Showdown | Collect power cubes and survive the shrinking danger zone. |
+| 3v3 Versus | Two human players lead separate teams with AI teammates. |
+| 3v3 Co-op | Both human players join the same team alongside AI teammates. |
 
-Only **one remote friend** can connect to a host in the current implementation.
+**Note:** The current implementation supports one remote friend connecting to the host. It does not include public matchmaking or a central multiplayer server.
 
-## Requirements
+## ⚙️ Requirements
 
-- Windows, Linux, or macOS with a working Python installation.
-- Python 3.10 or newer is recommended.
-- Pygame.
+Before running the game, make sure you have:
 
-The main game uses Python's standard library for networking, JSON, threading, and other utility functions. Pygame is the only external Python package required by the uploaded main game.
+- Windows, Linux, or macOS.
+- Python 3.10 or newer recommended.
+- Pygame installed.
+- Visual Studio Code or another Python-compatible editor (optional).
 
-## Installation and launch
+Pygame is the only external Python package required by the main game.
 
-### 1. Download the repository
+## 🚀 Installation & Setup
 
-On GitHub, select **Code → Download ZIP**, then extract the folder.
+### Step 1: Download the Project
 
-Alternatively, clone it:
+Download the repository using GitHub's **Code → Download ZIP** option and extract it.
+
+Alternatively, clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/brawl-arena.git
-cd brawl-arena
+git clone https://github.com/MuneebLabs/Brawl-Arena.git
+cd Brawl-Arena
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username.
+### Step 2: Open in VS Code
 
-### 2. Open the folder in VS Code
+Open the extracted project folder in Visual Studio Code.
 
-Open the extracted `brawl-arena` folder in Visual Studio Code.
-
-### 3. Create a virtual environment (recommended)
+### Step 3: Create a Virtual Environment
 
 On Windows:
 
-```powershell
+```bash
 py -m venv .venv
 ```
 
-Activate it in PowerShell:
+Activate it using PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Or activate it in Command Prompt:
+Or Command Prompt:
 
 ```bat
 .venv\Scripts\activate.bat
 ```
 
-### 4. Install the dependency
+### Step 4: Install Dependencies
 
 ```bash
 py -m pip install --upgrade pip
 py -m pip install -r requirements.txt
 ```
 
-### 5. Run the game
+### Step 5: Launch the Game
 
 ```bash
 py brawl_arena.py
 ```
 
-On systems where the Python launcher `py` is unavailable, use:
+Alternatively, use:
 
 ```bash
 python brawl_arena.py
 ```
 
-On Windows, you can also double-click `run_game.bat`.
+On Windows, you can also double-click:
 
-## How to play
+`run_game.bat`
 
-### First launch
+## 🎯 Controls & Gameplay
 
-1. Start the game.
-2. Enter a player name (up to 16 characters).
-3. Press **Enter** or click the on-screen button.
-4. Choose a brawler and game mode in the lobby.
-5. Select a mode and start playing.
+### Main Gameplay Controls
 
-The game creates a local player profile automatically. Returning players can use their saved profile from the same computer.
-
-### Main gameplay controls
-
-| Action | Keyboard / mouse |
+| Action | Controls |
 |---|---|
 | Move | `W` `A` `S` `D` |
-| Aim | Move the mouse |
-| Primary attack | Left mouse button |
-| Super ability | Right mouse button, when charged |
-| Auto-aim and attack | `O`, `0`, or numpad `0` |
-| Super with auto-aim | `Space` or `P` |
-| Toggle sound | `M` |
-| Leave the current match / return to its menu | `Esc` |
+| Aim | Mouse movement |
+| Primary Attack | Left Mouse Button |
+| Super Ability | Right Mouse Button |
+| Auto-Aim & Attack | `O`, `0`, or Numpad `0` |
+| Super with Auto-Aim | `Space` or `P` |
+| Toggle Sound | `M` |
+| Leave Match / Return | `Esc` |
 
-You can use either mouse aiming or keyboard auto-aim in solo and online matches. A Super becomes available when its charge reaches 100%.
+A Super ability becomes available when its charge reaches 100%.
 
-### Local 2-player controls
-
-Both players share the same keyboard:
+### Local 2-Player Controls
 
 | Action | Player 1 | Player 2 |
 |---|---|---|
-| Move | `W` `A` `S` `D` | Arrow keys |
-| Primary attack | `O` / `0` | `Enter` |
-| Super ability | `Space` / `P` | `Left Shift` / `Right Shift` |
+| Move | `W` `A` `S` `D` | Arrow Keys |
+| Primary Attack | `O` / `0` | `Enter` |
+| Super Ability | `Space` / `P` | `Left Shift` / `Right Shift` |
 
-Local 2-player mode uses auto-aim. Choose each player's brawler and the mode before starting.
+Local multiplayer uses auto-aim.
 
-### Lobby and menu shortcuts
+### Lobby & Menu Controls
 
 | Key | Action |
 |---|---|
-| `Left` / `Right` or `A` / `D` | Change the selected brawler (menu-dependent) |
-| `Tab` | Cycle the game mode |
+| `Left` / `Right` or `A` / `D` | Change selected brawler |
+| `Tab` | Cycle game mode |
 | `Enter` / `Space` | Confirm or start |
-| `L` | Open the leaderboard |
+| `L` | Open leaderboard |
 | `N` | Return to player-name entry |
-| `2` | Open same-keyboard 2-player setup |
-| `H` | Host an online room |
-| `J` | Join a friend's online room |
-| `Esc` | Return to the previous menu on setup screens |
+| `2` | Open local multiplayer |
+| `H` | Host online game |
+| `J` | Join online game |
+| `Esc` | Return to previous menu |
 
-The on-screen buttons can also be clicked with the mouse.
+Mouse clicks can also be used for on-screen buttons.
 
-## Online multiplayer
+## 🌐 Online Multiplayer Setup
 
-Brawl Arena uses a **direct TCP connection**. One computer hosts the room and the other computer connects to the host's IP address. The current code uses **TCP port `5555`**.
+Brawl Arena uses a direct TCP connection. One computer hosts the room, while another computer joins using the host's IP address.
 
-There is no central game server, account system, public lobby browser, or automatic internet matchmaking.
+The game currently uses **TCP port 5555**.
 
-### Option A: Play on the same Wi-Fi / local network
+### Option 1: Same Wi-Fi Network
 
-This is the easiest way to play online.
+This is the easiest way to play with a friend.
 
-**On the host computer:**
+**Host:**
 
-1. Connect to the same Wi-Fi/router as your friend.
-2. Run `brawl_arena.py`.
-3. Enter your player name and open the lobby.
-4. Press `H` or click **HOST ONLINE**.
-5. The host screen displays your local IP address and port `5555`.
-6. Choose your brawler and online mode.
-7. Keep the host room open while your friend connects.
+1. Connect to your Wi-Fi network.
+2. Launch the game.
+3. Enter your player name.
+4. Press `H` or select **HOST ONLINE**.
+5. Share the displayed local IP address with your friend.
+6. Select your brawler and game mode.
+7. Wait for your friend to connect.
 
-**On your friend's computer:**
+**Joining Player:**
 
-1. Connect to the same Wi-Fi/router.
-2. Run the same version of `brawl_arena.py`.
-3. Enter a player name and open the lobby.
-4. Press `J` or click **JOIN ONLINE**.
-5. Enter the host's displayed local IP address.
-6. Press `Enter` or click **CONNECT TO HOST**.
-7. Once connected, the host can press **START MATCH**.
+1. Connect to the same Wi-Fi network.
+2. Launch the game.
+3. Enter your player name.
+4. Press `J` or select **JOIN ONLINE**.
+5. Enter the host's IP address.
+6. Press `Enter` or select **CONNECT TO HOST**.
 
-Both computers should run the same version of the game. The host chooses the online mode and starts the match.
+Once connected, the host can start the match.
 
-### Option B: Play from different locations
+### Option 2: Different Networks
 
-For two computers on different home networks, the host's private Wi-Fi IP address usually cannot be reached directly from the internet.
+For playing from different locations, a private VPN network such as **Tailscale** or **ZeroTier** can help connect both computers.
 
-A practical option is to use a trusted private-network VPN tool such as **Tailscale** or **ZeroTier** so both computers appear on the same virtual network:
+General steps:
 
-1. Set up the same private VPN network on both computers.
-2. Connect both computers to that network.
-3. On the host computer, find its VPN-assigned IP address using the VPN app or Windows network details.
-4. The host starts **HOST ONLINE**.
-5. The joining player enters the host's VPN IP address on the **JOIN ONLINE** screen.
-6. The host starts the match after the connection is established.
+1. Set up a private VPN network on both computers.
+2. Connect both computers to the same virtual network.
+3. Find the host's VPN-assigned IP address.
+4. Start **HOST ONLINE** on the host computer.
+5. Enter the VPN IP address on the joining computer.
+6. Connect and start the match.
 
-The game may display the computer's ordinary LAN address rather than its VPN address. In that case, the host should share the VPN-assigned address instead.
+The game may display the host's ordinary LAN address rather than its VPN address. Use the VPN-assigned address when connecting across different networks.
 
-### Direct public-internet connection
+### Connection Information
 
-Direct connection from another network may require the host's router to forward **TCP port `5555`** to the host computer. The joining player would then enter the host's public IP address.
+- Connection type: TCP/IP
+- Default port: `5555`
+- Connection method: Direct host and join
+- Remote players: One friend per host
+- Public matchmaking: Not available
+- Dedicated server: Not included
 
-This approach is more technical and is **not recommended for public or untrusted connections** with the current networking code. Some internet providers use carrier-grade NAT (CGNAT), which can prevent ordinary port forwarding from working.
+**Firewall note:** Allow Python through Windows Firewall on trusted private networks when necessary. Do not disable your firewall or expose the game to unrestricted public connections.
 
-### Windows Firewall
+## 💾 Player Profiles & Saved Data
 
-The first time Python hosts a room, Windows may show a firewall prompt.
+Brawl Arena automatically saves local player information in:
 
-- Allow the game/Python through the firewall on **Private networks** when playing on a trusted home network.
-- Do not turn off Windows Firewall to make the game connect.
-- Do not allow unknown people to connect to your computer.
+`brawl_leaderboard.json`
 
-### Online connection checklist
+The file stores information such as:
 
-- Both computers are running the same game version.
-- The host started **HOST ONLINE** before the friend tried to connect.
-- The friend entered the correct host IP address.
-- Both devices can reach each other on the network.
-- TCP port `5555` is not blocked by the host's firewall or router.
-- The host keeps the room open until the friend connects.
-
-## Saved data
-
-The game creates `brawl_leaderboard.json` in the working directory when it saves player information.
-
-It stores local game data such as:
-
-- Player names and generated player IDs.
-- Trophies, coins, wins, and kills.
+- Player names and IDs.
+- Trophies and coins.
+- Wins and kills.
 - Selected brawlers.
-- The last entered host IP address.
+- Last entered host IP address.
 
-This file is created automatically; you do not need to make it yourself. It is excluded by `.gitignore` because it is local player data and may contain a network address. Do not commit your personal leaderboard file to a public repository.
+The file is generated automatically when needed.
 
-## Troubleshooting
+It is excluded from Git using `.gitignore` because it contains local player data.
 
-| Problem | What to check |
+## 🛠️ Troubleshooting
+
+| Problem | Solution |
 |---|---|
-| `No module named 'pygame'` | Activate your virtual environment and run `py -m pip install -r requirements.txt`. |
-| Game window does not open | Confirm that Python and Pygame installed successfully, then run `py brawl_arena.py` from the project folder. |
-| Host cannot start | Check whether another application is already using TCP port `5555`. |
-| Friend cannot connect | Recheck the host IP, confirm both devices are on the same network, and review the host's Private-network firewall permission. |
-| Connection works on Wi-Fi but not across homes | Use a private VPN network, or investigate router NAT/port-forwarding limitations. |
-| Leaderboard seems reset | Check that the game is being launched from the same folder where `brawl_leaderboard.json` is stored. |
+| `No module named pygame` | Run `py -m pip install -r requirements.txt`. |
+| Game does not launch | Check Python installation and run the game from its project folder. |
+| Host cannot start | Check whether TCP port `5555` is already in use. |
+| Friend cannot connect | Verify the IP address, network connection, and firewall permissions. |
+| Multiplayer works only on Wi-Fi | Consider a private VPN network for different locations. |
+| Leaderboard does not show previous data | Make sure the game is launched from the same directory containing `brawl_leaderboard.json`. |
 
-## Project files
+## 📁 Project Structure
 
 ```text
-brawl-arena/
-├── brawl_arena.py          # Main game; run this file
+Brawl-Arena/
+│
+├── brawl_arena.py          # Main game
 ├── net_link.py             # Standalone networking helper
-├── requirements.txt        # Python dependency list
-├── run_game.bat            # Windows launch helper
-├── .gitignore              # Excludes local/generated files
-└── README.md               # Project and gameplay guide
+├── requirements.txt        # Python dependencies
+├── run_game.bat            # Windows launch script
+├── .gitignore              # Git ignored files
+└── README.md               # Project documentation
 ```
 
-**About `net_link.py`:** The current `brawl_arena.py` file already contains its own `NetSession` networking implementation and does not import `net_link.py`. The helper is included as a separate reference file; it is not needed to launch the current game.
+**Important:** The main `brawl_arena.py` file contains its own networking implementation and does not import `net_link.py`. The helper is included as a separate reference file and is not required to launch the current game.
 
-## Network and security notes
+## 🔒 Network & Security Notes
 
-The current multiplayer implementation is an early direct-connection feature. It sends game messages over TCP, but the uploaded code does not implement transport encryption, player authentication, or a protected public matchmaking service.
+The current multiplayer implementation is an early direct-connection feature.
 
-- Only connect with people you trust.
-- Prefer a private LAN or private VPN network.
-- Do not publish your IP address or `brawl_leaderboard.json`.
-- Do not expose the game's listening port to the public internet for unrestricted access.
-- A public release intended for strangers should add proper authentication, encrypted transport, input validation, and server-side protections first.
+It does not include:
 
-## Credits and disclaimer
+- A dedicated multiplayer server.
+- Public matchmaking.
+- Player authentication.
+- Encrypted network communication.
+- A public lobby browser.
 
-Created as a personal Python/Pygame game-development project.
+For safer testing:
 
-Brawl Arena is an unofficial, non-commercial fan-made project and is not affiliated with, endorsed by, or sponsored by Supercell. Any third-party game names or character names belong to their respective owners.
+- Play with people you trust.
+- Prefer private LAN or VPN connections.
+- Avoid sharing your public IP address.
+- Do not expose port `5555` to unrestricted public connections.
+- Keep your local player data out of public commits.
 
-## License
+A public release intended for unrestricted internet play would require additional security and networking improvements.
 
-No open-source license has been selected for this repository. Until you add a license, visitors can view the public code on GitHub, but you have not explicitly granted general permission to reuse, modify, or redistribute it.
+## 🙏 Fan-Made Project Disclaimer
 
-Choose and add a license only after confirming that you have the rights to license all code and content in the repository.
+Brawl Arena is an independent, non-commercial fan-made game inspired by **Brawl Stars**.
+
+This project is created for educational and entertainment purposes. It is not affiliated with, endorsed by, or sponsored by Supercell.
+
+Brawl Stars, its characters, names, logos, and related trademarks belong to Supercell and their respective owners.
+
+This project does not claim ownership of any third-party intellectual property. Any original code and independently created assets remain the property of their respective creators.
+
+## 🛡️ Copyright & Permissions
+
+The original source code and independently created project files in this repository belong to their respective creators.
+
+You are welcome to:
+
+- Explore the repository.
+- Download and play the game.
+- Share the repository link with others.
+- Report bugs and suggest improvements.
+
+However, you must obtain **prior written permission** from the respective creator before copying, reusing, modifying, redistributing, publishing, or incorporating their original code or files into another project.
+
+Viewing and playing the project does not grant permission to reuse its source code or original materials.
+
+Third-party names, trademarks, and materials remain the property of their respective owners.
+
+## ©️ License
+
+This repository currently does not include an open-source license.
+
+The project is publicly available for viewing and personal gameplay, but no general permission is granted to reuse, modify, or redistribute its original source code or files.
+
+If you wish to use any part of the original project in another work, please contact the respective creator for permission first.
+
+---
+
+<div align="center">
+
+
+*Thanks for checking out Brawl Arena!*
+
+</div>
