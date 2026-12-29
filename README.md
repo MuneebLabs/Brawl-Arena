@@ -369,17 +369,19 @@ If you wish to use any part of the original project in another work, please cont
 
 ---
 
-👨‍💻 Author
-Muneeb
-
-🎓 BS Avionics Engineering Student
-💻 Python & Aviation Technology Enthusiast
-
-🔗 GitHub Profile
-
 <div align="center">
 
+**Made with Python, Pygame, and a passion for game development.** 🖤
 
 *Thanks for checking out Brawl Arena!*
 
 </div>
+
+## 👨‍💻 Author/Creator
+
+**Muneeb**
+
+🎓 BS Avionics Engineering Student  
+💻 Programming & Aviation Technology Enthusiast
+
+🔗 [GitHub Profile](https://github.com/MuneebLabs)
