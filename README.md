@@ -371,12 +371,6 @@ If you wish to use any part of the original project in another work, please cont
 
 <div align="center">
 
-**Made with Python, Pygame, and a passion for game development.** 🖤
-
-*Thanks for checking out Brawl Arena!*
-
-</div>
-
 ## 👨‍💻 Author/Creator
 
 **Muneeb**
@@ -385,3 +379,9 @@ If you wish to use any part of the original project in another work, please cont
 💻 Programming & Aviation Technology Enthusiast
 
 🔗 [GitHub Profile](https://github.com/MuneebLabs)
+
+<div align="center">
+
+*Thanks for checking out Brawl Arena!*
+
+
